@@ -80,6 +80,39 @@ html[lang=en] .lang i::after{left:21px}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){#petals{display:none}html{scroll-behavior:auto}}
 </style>
+<style id="royal">
+:root{--bg:#6e0b10;--gold:#e7bf5a;--gold2:#f0d48a;--ink:#f7e9c8;--pink:#ffe3a3;--olive:#a1151b;--hot:#c8952f}
+body{background:#6e0b10;background-image:radial-gradient(ellipse at 50% 0%,#a3191f 0,#7d0e13 45%,#4f070b 100%);background-attachment:fixed;color:var(--ink)}
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:22px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 21h44M0 1h44' stroke='%23e7bf5a' stroke-width='1.5'/%3E%3Cpath d='M4 17c0-8 8-11 12-6 3 4-2 8-5 5M40 17c0-8-8-11-12-6-3 4 2 8 5 5' fill='none' stroke='%23e7bf5a' stroke-width='1.4'/%3E%3Cpath d='M22 4l4 7-4 7-4-7z' fill='%23e7bf5a'/%3E%3C/svg%3E") repeat-x center/44px 22px,#5a080c}
+body::before{top:0}body::after{bottom:0;transform:scaleY(-1)}
+.moul{color:var(--gold);text-shadow:0 2px 0 #3d0508,0 0 18px #e7bf5a40}
+.frame{border-color:#e7bf5a;outline-color:#e7bf5a;background:#5a080c99}
+.frame path{stroke:#e7bf5a}.frame circle{fill:#e7bf5a}
+.guest{color:#ffe3a3}
+.small,.when,.body{color:#f0d48a}
+.addr{color:#f7e9c8;text-shadow:none}
+.scrollhint{background:#00000040;border:1px solid #e7bf5a80}
+.date span{border-color:#e7bf5a;color:#f0d48a}
+.big{color:#e7bf5a}
+.count div{background:linear-gradient(#e7c56a,#b8862a);color:#4f070b;box-shadow:inset 0 0 0 3px #f6e1a2,0 6px 14px #0006}
+.btn{background:linear-gradient(#f0cf73,#b8862a);color:#4f070b}
+.qr{border:3px solid #e7bf5a;box-shadow:0 10px 30px #0006}
+.slide{border:3px solid #e7bf5a;box-shadow:0 10px 30px #0007}
+.nav{background:#5a080ccc;border-color:#e7bf5a;color:#e7bf5a}
+#pos{color:#f0d48a}
+footer{color:#e7bf5a}
+.lang{background:#5a080c;border-color:#e7bf5a;color:#f7e9c8}
+.lang .off{color:#c99a8a}.lang i{background:#f3dfb0}.lang i::after{background:#a1151b}
+.mute{background:linear-gradient(#f0cf73,#b8862a);box-shadow:0 0 0 8px #e7bf5a30}
+.mute svg path{stroke:#4f070b}
+.bar{background:#5a080c;border:1.5px solid #e7bf5a;box-shadow:0 6px 20px #0008;bottom:30px}
+.bar a{color:#e7bf5a}.bar a.act{background:linear-gradient(#f0cf73,#b8862a);color:#4f070b}
+.up{background:linear-gradient(#f0cf73,#b8862a);bottom:32px}.up svg{stroke:#4f070b}
+#deco{opacity:.55}h1{line-height:1.6}.qr{color:#6e0b10}
+#petals i{width:7px;height:7px;border-radius:1px;background:linear-gradient(135deg,#fff1b8,#d9a53a);opacity:.9}
+input,textarea{background:#5a080c;color:#f7e9c8;border-color:#e7bf5a}
+.wish{background:#5a080ccc;border-color:#e7bf5a}.wish b{color:#e7bf5a}.empty{color:#e0b8a0}
+</style>
 </head>
 <body>
 <svg id="deco" viewBox="0 0 400 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
@@ -194,13 +227,13 @@ setInterval(tick,1000);
 const g=d=>d.toISOString().replace(/[-:]|\.\d+/g,'');
 $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('18th Birthday — Kelvin Lo')+'&dates='+g(EVENT)+'/'+g(new Date(+EVENT+4*3600e3))+'&location='+encodeURIComponent('House 56, Street M03, The Star Platinum Mercurean II, Sangkat Nirouth, Khan Chhbar Ampov, Phnom Penh');
 $('gmap').href=MAP;
-try{new QRCode($('qr'),{text:MAP,width:420,height:420,colorDark:'#1d4589',colorLight:'#ffffff'})}catch(e){$('qr').textContent=PLACE}
+try{new QRCode($('qr'),{text:MAP,width:420,height:420,colorDark:'#6e0b10',colorLight:'#ffffff'})}catch(e){$('qr').textContent=PLACE}
 
 /* hanging stars and snowflakes */
-const flake=(x,y,r)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#d9bd78" stroke-width="1.3" opacity=".7">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -${r}V${r}M-${r/3} -${r*.7}L0 -${r*.45}L${r/3} -${r*.7}M-${r/3} ${r*.7}L0 ${r*.45}L${r/3} ${r*.7}"/>`).join('')}</g>`;
-const star=(x,y,r)=>`<path transform="translate(${x} ${y})" d="M0 -${r}Q${r*.15} -${r*.15} ${r} 0Q${r*.15} ${r*.15} 0 ${r}Q-${r*.15} ${r*.15} -${r} 0Q-${r*.15} -${r*.15} 0 -${r}z" fill="#d8b766" opacity=".8"/>`;
+const flake=(x,y,r)=>`<g transform="translate(${x} ${y})" fill="#e7bf5a" opacity=".85"><path d="M0 ${r*.6}C-${r*.25} 0 -${r*.15} -${r*.6} 0 -${r}C${r*.15} -${r*.6} ${r*.25} 0 0 ${r*.6}z"/><path d="M0 ${r*.6}C-${r*.8} ${r*.3} -${r} -${r*.3} -${r*.7} -${r*.55}C-${r*.4} -${r*.2} -${r*.2} ${r*.2} 0 ${r*.6}zM0 ${r*.6}C${r*.8} ${r*.3} ${r} -${r*.3} ${r*.7} -${r*.55}C${r*.4} -${r*.2} ${r*.2} ${r*.2} 0 ${r*.6}z" opacity=".75"/></g>`;
+const star=(x,y,r)=>`<path transform="translate(${x} ${y})" d="M0 -${r}Q${r*.15} -${r*.15} ${r} 0Q${r*.15} ${r*.15} 0 ${r}Q-${r*.15} ${r*.15} -${r} 0Q-${r*.15} -${r*.15} 0 -${r}z" fill="#f0d48a" opacity=".9"/>`;
 const hang=[[20,60,'f',16],[60,120,'s',9],[95,40,'s',7],[130,170,'f',22],[175,70,'s',8],[215,150,'f',14],[250,50,'s',10],[290,190,'f',20],[325,90,'s',9],[365,140,'f',18],[390,60,'s',7]];
-$('deco').innerHTML=hang.map(([x,y,t,r])=>`<line x1="${x}" y1="0" x2="${x}" y2="${y-r}" stroke="#d9bd78" stroke-width=".8" opacity=".7"/>`+(t=='f'?flake(x,y,r):star(x,y,r))).join('');
+$('deco').innerHTML=hang.map(([x,y,t,r])=>`<line x1="${x}" y1="0" x2="${x}" y2="${y-r}" stroke="#e7bf5a" stroke-width=".8" opacity=".7"/>`+(t=='f'?flake(x,y,r):star(x,y,r))).join('');
 
 /* petals */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
